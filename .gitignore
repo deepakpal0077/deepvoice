@@ -1,0 +1,19 @@
+# Local workspace data and caches — never publish these
+data/
+node_modules/
+
+# Supabase CLI / Deno local caches
+supabase/.temp/
+supabase/.branches/
+supabase/functions/*/node_modules/
+supabase/functions/*/deno.lock
+
+# Secrets / local environment files
+.env
+.env.*
+*.local
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log

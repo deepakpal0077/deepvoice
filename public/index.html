@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deepvoice — Monochrome voice studio</title>
+  <meta name="description" content="Deepvoice is a monochrome voice studio in black and white with 300+ neural voices across English accents, Hindi and 70+ languages.">
+  <meta name="theme-color" id="metaTheme" content="#f1efe9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/views.css">
+  <script src="config.js"></script>
+  <script>
+    try {
+      var t = localStorage.getItem('deepvoice.theme');
+      if (t === 'ink' || t === 'paper') document.documentElement.dataset.theme = t;
+      if (localStorage.getItem('deepvoice.motion') === 'reduced') document.documentElement.dataset.motion = 'reduced';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="boot" id="boot">
+    <div class="boot-inner">
+      <div class="boot-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="currentColor"/><g fill="var(--bg)"><rect x="13" y="25" width="4" height="14" rx="2"/><rect x="21" y="19" width="4" height="26" rx="2"/><rect x="29" y="12" width="4" height="40" rx="2"/><rect x="37" y="21" width="4" height="22" rx="2"/><rect x="45" y="27" width="4" height="10" rx="2"/></g></svg>
+      </div>
+      <p class="boot-word">Deepvoice</p>
+      <p class="boot-line">Tuning the studio<span class="boot-dots"><i></i><i></i><i></i></span></p>
+      <div class="boot-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#/home" aria-label="Deepvoice home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30"><rect width="64" height="64" rx="15" fill="currentColor"/><g fill="var(--surface)"><rect x="13" y="25" width="4" height="14" rx="2"/><rect x="21" y="19" width="4" height="26" rx="2"/><rect x="29" y="12" width="4" height="40" rx="2"/><rect x="37" y="21" width="4" height="22" rx="2"/><rect x="45" y="27" width="4" height="10" rx="2"/></g></svg>
+          </span>
+          <span class="brand-word">Deepvoice</span>
+          <span class="brand-badge">Studio</span>
+        </a>
+
+        <button class="workspace" id="workspaceBtn" type="button">
+          <span class="workspace-mark">P</span>
+          <span class="workspace-text">
+            <span class="workspace-name">Personal studio</span>
+            <span class="workspace-sub" id="workspaceSub">Local workspace</span>
+          </span>
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+
+        <a class="new-gen" href="#/studio">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New generation</span>
+          <kbd>N</kbd>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <p class="nav-label">Workspace</p>
+          <a href="#/home" data-nav="home">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="#/studio" data-nav="studio">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+            <span>Studio</span>
+          </a>
+          <a href="#/voices" data-nav="voices">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            <span>Voices</span>
+            <span class="nav-count" id="navVoiceCount">316</span>
+          </a>
+          <a href="#/projects" data-nav="projects">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+            <span>Projects</span>
+            <span class="nav-count" id="navProjectCount">2</span>
+          </a>
+          <a href="#/history" data-nav="history">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            <span>History</span>
+          </a>
+
+          <p class="nav-label">Account</p>
+          <a href="#/settings" data-nav="settings">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+            <span>Settings</span>
+          </a>
+          <button class="nav-btn" id="navShortcuts" type="button">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M6.5 14h.01M17 14h.01M9.5 14h5"/></svg>
+            <span>Shortcuts</span>
+            <kbd>?</kbd>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="usage-card">
+          <div class="usage-top"><span>Characters</span><span id="usagePct">34%</span></div>
+          <div class="usage-bar"><i id="usageBar"></i></div>
+          <p><span id="usageUsed">3,420</span> of <span id="usageLimit">10,000</span> used</p>
+          <a class="usage-link" href="#/settings">Manage plan <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sync-line" id="syncLine"><i></i><span>All changes saved locally</span></div>
+        <button class="user-row" id="userRow" type="button">
+          <span class="avatar avatar-sm" id="userAvatar">A</span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Aarav</span>
+            <span class="user-plan" id="userPlan">Studio · Local</span>
+          </span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-toggle" id="btnSidebar" type="button" aria-label="Open navigation">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="crumbs">
+            <span class="crumb-page" id="crumbPage">Home</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-sub" id="crumbSub">Overview</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="search-trigger" id="btnSearch" type="button">
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <span>Search or jump to…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <span class="credits-pill" id="creditsPill" title="Characters left this cycle"><i></i><span id="creditsLeft">6,580 left</span></span>
+          <button class="icon-btn" id="btnTheme" type="button" aria-label="Toggle theme" title="Switch between Paper and Ink">
+            <svg class="icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+            <svg class="icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a7.5 7.5 0 1 0 10.2 10.2z"/></svg>
+          </button>
+          <button class="icon-btn bell-btn" id="btnBell" type="button" aria-label="Notifications">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.5a6 6 0 1 0-12 0c0 4.5-2 5.5-2 5.5h16s-2-1-2-5.5"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+            <i class="bell-dot"></i>
+          </button>
+          <button class="avatar" id="btnAvatar" type="button" aria-label="Account">A</button>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <div id="paletteRoot"></div>
+
+  <noscript>
+    <div class="noscript">Deepvoice needs JavaScript enabled to run the studio.</div>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
