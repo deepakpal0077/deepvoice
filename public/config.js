@@ -9,7 +9,7 @@
  *   supabaseAnonKey = "eyJhbGciOi..."   (the public "anon / publishable" key)
  */
 window.DEEPVOICE_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://enombkgegvvefpvkowlw.supabase.co',
+  supabaseAnonKey: 'sb_publishable_uAPWwhtXbFQj6JeALj87mQ_5xcKc1tp',
   ttsFunction: 'tts',
 };
